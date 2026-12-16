@@ -48,7 +48,7 @@ describe("describeProvider", () => {
 
   it("omits an optional field a provider does not declare", () => {
     const { supportsSubdirectory: _supports, ...tracker } = provider;
-    expect(describeProvider(tracker as IntegrationProvider).supportsSubdirectory).toBeUndefined();
+    expect(describeProvider(tracker).supportsSubdirectory).toBeUndefined();
   });
 });
 

@@ -40,7 +40,7 @@ const envSchema = z
     E2E_FAKE_PROVIDERS: z.stringbool().default(false),
   })
   .refine((env) => !env.E2E_FAKE_PROVIDERS || LOCAL_HOSTS.has(new URL(env.BETTER_AUTH_URL).hostname), {
-    message: "E2E_FAKE_PROVIDERS is only allowed when BETTER_AUTH_URL is localhost",
+    error: "E2E_FAKE_PROVIDERS is only allowed when BETTER_AUTH_URL is localhost",
     path: ["E2E_FAKE_PROVIDERS"],
   });
 
